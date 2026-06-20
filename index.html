@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SNCHZ Brand — Sergio Portugal</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root{
+    --ink:#1a1a1a;
+    --paper:#f5f1e8;
+    --paper-2:#ece6d6;
+    --accent:#e8542a;
+    --gold:#d4a72c;
+    --muted:#6b675c;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.5;
+  }
+
+  .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
+
+  /* HERO */
+  .hero{
+    padding:90px 24px 70px;
+    text-align:center;
+    border-bottom:3px solid var(--ink);
+    background:
+      radial-gradient(circle at 15% 20%, rgba(232,84,42,0.06) 0%, transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(212,167,44,0.08) 0%, transparent 40%);
+  }
+
+  .eyebrow{
+    font-size:13px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:700;
+    margin-bottom:18px;
+  }
+
+  .hero h1{
+    font-family:'Archivo Black', sans-serif;
+    font-size:clamp(48px, 9vw, 96px);
+    letter-spacing:-0.02em;
+    line-height:0.95;
+    color:var(--ink);
+  }
+
+  .hero .tagline{
+    font-size:clamp(16px, 2.4vw, 20px);
+    color:var(--muted);
+    margin-top:18px;
+    max-width:520px;
+    margin-left:auto;
+    margin-right:auto;
+    font-weight:500;
+  }
+
+  .hero .meta{
+    margin-top:28px;
+    font-size:14px;
+    color:var(--ink);
+    font-weight:600;
+    letter-spacing:0.02em;
+  }
+  .hero .meta span{color:var(--accent);}
+
+  /* STORY */
+  .story{
+    padding:64px 24px;
+    border-bottom:1px solid #d8d2c0;
+  }
+
+  .story-grid{
+    display:grid;
+    grid-template-columns:1fr 1.6fr;
+    gap:48px;
+    align-items:start;
+  }
+
+  .story-label{
+    font-size:13px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--ink);
+  }
+  .story-label .dot{
+    display:inline-block;
+    width:8px; height:8px;
+    background:var(--accent);
+    border-radius:50%;
+    margin-right:8px;
+  }
+
+  .story-text p{
+    font-size:18px;
+    color:var(--ink);
+    margin-bottom:16px;
+    max-width:640px;
+  }
+  .story-text p:last-child{margin-bottom:0;}
+  .story-text strong{font-weight:700;}
+
+  /* STATS */
+  .stats{
+    padding:0 24px 64px;
+  }
+  .stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    border:1px solid var(--ink);
+  }
+  .stat{
+    padding:28px 20px;
+    border-right:1px solid var(--ink);
+    text-align:center;
+  }
+  .stat:last-child{border-right:none;}
+  .stat .num{
+    font-family:'Archivo Black', sans-serif;
+    font-size:clamp(28px, 4vw, 38px);
+    color:var(--accent);
+    line-height:1;
+  }
+  .stat .label{
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--muted);
+    font-weight:600;
+    margin-top:8px;
+  }
+
+  /* GALLERY */
+  .gallery-section{
+    padding:64px 24px 80px;
+    background:var(--paper-2);
+    border-bottom:3px solid var(--ink);
+  }
+  .gallery-header{
+    text-align:center;
+    margin-bottom:40px;
+  }
+  .gallery-header .story-label{justify-content:center; display:flex; align-items:center; margin-bottom:10px;}
+  .gallery-header h2{
+    font-family:'Archivo Black', sans-serif;
+    font-size:clamp(28px, 4vw, 40px);
+  }
+
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    grid-auto-rows:200px;
+    gap:10px;
+  }
+  .gallery-grid img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    border:1px solid var(--ink);
+    transition:transform 0.25s ease;
+  }
+  .gallery-grid a{display:block; overflow:hidden; border-radius:2px;}
+  .gallery-grid a:hover img{transform:scale(1.04);}
+
+  .g-wide{grid-column:span 2;}
+  .g-tall{grid-row:span 2;}
+
+  /* FOOTER / CONTACT */
+  .footer{
+    padding:70px 24px;
+    text-align:center;
+  }
+  .footer .story-label{justify-content:center; display:flex; align-items:center; margin-bottom:18px;}
+  .footer h2{
+    font-family:'Archivo Black', sans-serif;
+    font-size:clamp(26px, 4vw, 36px);
+    margin-bottom:16px;
+  }
+  .footer p{
+    font-size:17px;
+    color:var(--muted);
+    max-width:520px;
+    margin:0 auto 32px;
+  }
+
+  .links{
+    display:flex;
+    gap:14px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 26px;
+    border:2px solid var(--ink);
+    border-radius:4px;
+    font-weight:700;
+    font-size:14px;
+    text-decoration:none;
+    color:var(--ink);
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    transition:background 0.15s ease, color 0.15s ease;
+  }
+  .btn-fill{background:var(--ink); color:var(--paper);}
+  .btn-fill:hover{background:var(--accent); border-color:var(--accent);}
+  .btn:not(.btn-fill):hover{background:var(--ink); color:var(--paper);}
+
+  .end-mark{
+    margin-top:60px;
+    font-size:12px;
+    color:var(--muted);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width:800px){
+    .story-grid{grid-template-columns:1fr; gap:20px;}
+    .stats-grid{grid-template-columns:repeat(2, 1fr);}
+    .stat:nth-child(2){border-right:none;}
+    .stat:nth-child(1), .stat:nth-child(2){border-bottom:1px solid var(--ink);}
+    .gallery-grid{grid-template-columns:repeat(2, 1fr); grid-auto-rows:160px;}
+    .g-wide{grid-column:span 2;}
+  }
+</style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="eyebrow">Brand case study</div>
+    <h1>SNCHZ</h1>
+    <p class="tagline">Marca independiente de streetwear, construida desde cero en el norte de México.</p>
+    <p class="meta">Fundador <span>&middot;</span> 2014 — 2018 <span>&middot;</span> Sinaloa, México</p>
+  </section>
+
+  <section class="story">
+    <div class="wrap story-grid">
+      <div class="story-label"><span class="dot"></span>El proyecto</div>
+      <div class="story-text">
+        <p>SNCHZ nació de una pregunta simple: ¿cómo se ve una marca que representa de verdad la cultura urbana del norte de México? La construí desde cero, sin inversión externa, sola con la convicción de que la identidad y la calidad podían convivir sin perder autenticidad.</p>
+        <p>Definí el posicionamiento, la identidad visual y el storytelling de la marca. Diseñé cada colección, lideré las colaboraciones con artistas y skaters locales, y construí una red de distribución wholesale en <strong>8 ciudades de México</strong>. Gestioné el negocio de punta a punta: marketing, ventas, producción y alianzas.</p>
+        <p>Más que una marca de ropa, SNCHZ fue una comunidad. Esa experiencia de construir algo desde la nada, con recursos limitados y mucha convicción, sigue marcando cómo pienso la estrategia y la ejecución de marca hoy.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="wrap stats-grid">
+      <div class="stat">
+        <div class="num">4 años</div>
+        <div class="label">Operando la marca</div>
+      </div>
+      <div class="stat">
+        <div class="num">8</div>
+        <div class="label">Ciudades en distribución</div>
+      </div>
+      <div class="stat">
+        <div class="num">5</div>
+        <div class="label">Personas en el equipo</div>
+      </div>
+      <div class="stat">
+        <div class="num">100%</div>
+        <div class="label">Construida desde cero</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery-section">
+    <div class="wrap">
+      <div class="gallery-header">
+        <div class="story-label"><span class="dot"></span>El producto</div>
+        <h2>Una marca con identidad propia</h2>
+      </div>
+      <div class="gallery-grid">
+        <a class="g-wide g-tall" href="gorras.jpg" target="_blank"><img src="gorras.jpg" alt="Gorras SNCHZ con bordado a color"></a>
+        <a href="tank-circulo.jpg" target="_blank"><img src="tank-circulo.jpg" alt="Tank top negra con logo SNCHZ"></a>
+        <a href="snchz-azul-claro.jpg" target="_blank"><img src="snchz-azul-claro.jpg" alt="Playera azul claro con wordmark SNCHZ"></a>
+        <a href="gorra-verde-tabla.jpg" target="_blank"><img src="gorra-verde-tabla.jpg" alt="Gorra verde sobre tabla de surf"></a>
+        <a href="buenas-vibras.jpg" target="_blank"><img src="buenas-vibras.jpg" alt="Tank top Buenas Vibras"></a>
+        <a class="g-wide" href="flores-3camisas.jpg" target="_blank"><img src="flores-3camisas.jpg" alt="Colección de playeras con estampados gráficos"></a>
+        <a href="snchz-crew-negra.jpg" target="_blank"><img src="snchz-crew-negra.jpg" alt="Playera negra SNCHZ Crew"></a>
+        <a href="pizza-skull.jpg" target="_blank"><img src="pizza-skull.jpg" alt="Playera azul con ilustración gráfica"></a>
+        <a href="buenos-tiempos-blanca.jpg" target="_blank"><img src="buenos-tiempos-blanca.jpg" alt="Playera blanca Por los buenos tiempos"></a>
+        <a href="haciendolo-real-tank.jpg" target="_blank"><img src="haciendolo-real-tank.jpg" alt="Tank negra Haciendolo Real"></a>
+        <a href="flores-amarillas.jpg" target="_blank"><img src="flores-amarillas.jpg" alt="Playera gris con ilustración floral"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="footer">
+    <div class="wrap">
+      <div class="story-label">Hoy</div>
+      <h2>De construir una marca a hacer crecer otras</h2>
+      <p>Hoy trabajo en Brand &amp; Marketing, aplicando esa misma mentalidad de construcción desde cero a marcas y negocios en Barcelona. Si quieres conocer más sobre mi trayectoria, hablemos.</p>
+      <div class="links">
+        <a class="btn btn-fill" href="https://www.linkedin.com/in/sergio-portugal/" target="_blank">LinkedIn</a>
+        <a class="btn" href="mailto:sergioportugald@gmail.com">Escribir un correo</a>
+      </div>
+      <div class="end-mark">Sergio Portugal &middot; Barcelona</div>
+    </div>
+  </section>
+
+</body>
+</html>
